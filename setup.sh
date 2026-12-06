@@ -1,8 +1,9 @@
 #!/bin/bash
 # Write the two generated files into every timeline folder under public/: a copy
-# of the app's stub.html as index.html, and a langs.js listing the languages that
-# folder has data for. Everything else in those folders — config.js and data/ —
-# is tracked in this repo and needs no build step.
+# of the app's stub.html as index.html, with public/track.js added to it, and a
+# langs.js listing the languages that folder has data for. Everything else in
+# those folders — config.js and data/ — is tracked in this repo and needs no
+# build step.
 #
 # The app itself is cloned if it is not there yet, so a fresh checkout of this
 # repo needs nothing else.
@@ -43,7 +44,10 @@ for dir in public/*/; do
     continue
   fi
   echo "Timeline: $dir"
-  cp "$APP/stub.html" "$dir/index.html"
+  # The stub, plus this site's usage tracking (public/track.js) — the app is a
+  # separate repo and its stub knows nothing of it.
+  awk '/<\/head>/ { print "  <script src=\"../track.js\" type=\"text/javascript\"></script>" } 1' \
+    "$APP/stub.html" > "$dir/index.html"
   dirs="$dirs $dir"
 done
 

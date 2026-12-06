@@ -14,11 +14,12 @@ Layout
 ```
 public/
   index.html              the index page
+  track.js                usage tracking, loaded by every page (reports to gift)
   __timeline__/           submodule: gcc3/timeline (the app, one copy)
   philosophy/
     config.js             opening date, band scale, zoom limits
     data/<lang>.js        the events
-    index.html            generated: a copy of __timeline__/stub.html
+    index.html            generated: __timeline__/stub.html plus track.js
     langs.js              generated: the languages data/ has files for
   human/  music/  ai/     the same
 ```
